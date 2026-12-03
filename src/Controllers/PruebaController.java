@@ -23,6 +23,6 @@ public class PruebaController
     @FXML
     private void saludar()
     {
-        lblResultado.setText("Hola, " + txtNombre.getText());
+        lblResultado.setText("Hola " + txtNombre.getText());
     }
 }

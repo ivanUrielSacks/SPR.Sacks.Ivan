@@ -1,26 +1,21 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package Controllers;
 
-import java.net.URL;
-import java.util.ResourceBundle;
-import javafx.fxml.Initializable;
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.stage.Stage;
 
-/**
- * FXML Controller class
- *
- * @author ivans
- */
-public class CostoTotalController implements Initializable {
+public class CostoTotalController
+{
+    @FXML private Label lblCostoTotal;
 
-    /**
-     * Initializes the controller class.
-     */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
+    public void setCosto(double costo)
+    {
+        lblCostoTotal.setText(String.format("$ %.2f", costo));
+    }
+
+    @FXML
+    private void cerrar()
+    {
+        ((Stage) lblCostoTotal.getScene().getWindow()).close();
+    }
 }

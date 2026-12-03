@@ -31,4 +31,14 @@ public class Parque
     {
         this.atracciones = atracciones;
     }
+    
+    public double calcularCostoTotal()
+{
+    double total = 0;
+    for (Atraccion a : atracciones)
+    {
+        total += a.getCostoMantenimiento();
+    }
+    return total;
+}
 }

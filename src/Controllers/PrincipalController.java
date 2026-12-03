@@ -22,7 +22,14 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TextField;
-
+import java.util.ArrayList;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.ButtonType;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import Persistence.ExportadorTxt;
 
 public class PrincipalController implements Initializable 
 {
@@ -57,7 +64,38 @@ public class PrincipalController implements Initializable
     @FXML
     private void modificarAtraccion()
     {
-        
+        Atraccion seleccionada = lstAtracciones.getSelectionModel().getSelectedItem();
+
+        if (seleccionada == null)
+        {
+            mostrarAlerta(AlertType.WARNING, "Sin selección", "Seleccioná una atracción de la lista");
+            return;
+        }
+
+        try
+        {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Views/Modificar.fxml"));
+            Parent root = loader.load();
+
+            ModificarController controlador = loader.getController();
+            controlador.setDatos(seleccionada, new ArrayList<>(cmbFabricante.getItems()));
+
+            Stage stage = new Stage();
+            stage.setTitle("Modificar atracción");
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setScene(new Scene(root));
+            stage.showAndWait();
+
+            if (controlador.isModificado())
+            {
+                lstAtracciones.refresh();
+                GestorArchivos.guardar(parque.getAtracciones());
+            }
+        }
+        catch (IOException e)
+        {
+            mostrarAlerta(AlertType.ERROR, "Error", "No se pudo modificar: " + e.getMessage());
+        }
     }
     @FXML
     private void eliminarAtraccion()
@@ -67,18 +105,76 @@ public class PrincipalController implements Initializable
     @FXML
     private void exportarAltaCapacidad()
     {
-        
+        try
+        {
+            int cantidad = ExportadorTxt.exportar(parque.getAtracciones(), 50);
+
+            if (cantidad == 0)
+            {
+                mostrarAlerta(AlertType.INFORMATION, "Exportar", "Ninguna atracción supera las 50 personas");
+            }
+            else
+            {
+                mostrarAlerta(AlertType.INFORMATION, "Exportar", "Se exportaron " + cantidad + " atracciones");
+            }
+        }
+        catch (IOException e)
+        {
+            mostrarAlerta(AlertType.ERROR, "Error", "No se pudo exportar: " + e.getMessage());
+        }
     }
-    @FXML
-    private void verAltaCapacidad()
-    {
-        
-    }
+        @FXML
+        private void verAltaCapacidad()
+        {
+        try
+        {
+            ArrayList<String> lineas = ExportadorTxt.leer();
+
+        if (lineas.isEmpty())
+        {
+            mostrarAlerta(AlertType.INFORMATION, "Alta capacidad", "El archivo está vacío. Primero exportá las atracciones");
+            return;
+        }
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Views/AltaCapacidad.fxml"));
+            Parent root = loader.load();
+
+            AltaCapacidadController controlador = loader.getController();
+            controlador.setLineas(lineas);
+
+            Stage stage = new Stage();
+            stage.setTitle("Atracciones de alta capacidad");
+            stage.setScene(new Scene(root));
+            stage.show();
+        }
+        catch (IOException e)
+        {
+            mostrarAlerta(AlertType.ERROR, "Error", "No se pudo leer el archivo. ¿Ya exportaste? " + e.getMessage());
+        }
+}
+
     @FXML
     private void verCostoTotal()
     {
-        
+        try
+        {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Views/CostoTotal.fxml"));
+            Parent root = loader.load();
+
+            CostoTotalController controlador = loader.getController();
+            controlador.setCosto(parque.calcularCostoTotal());
+
+            Stage stage = new Stage();
+            stage.setTitle("Costo total de mantenimiento");
+            stage.setScene(new Scene(root));
+            stage.show();
+        }
+        catch (IOException e)
+        {
+            mostrarAlerta(AlertType.ERROR, "Error", "No se pudo abrir la ventana: " + e.getMessage());
+        }
     }
+
         
 
 

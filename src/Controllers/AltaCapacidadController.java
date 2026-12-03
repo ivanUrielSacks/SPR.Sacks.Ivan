@@ -1,26 +1,22 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package Controllers;
 
-import java.net.URL;
-import java.util.ResourceBundle;
-import javafx.fxml.Initializable;
+import java.util.ArrayList;
+import javafx.fxml.FXML;
+import javafx.scene.control.ListView;
+import javafx.stage.Stage;
 
-/**
- * FXML Controller class
- *
- * @author ivans
- */
-public class AltaCapacidadController implements Initializable {
+public class AltaCapacidadController
+{
+    @FXML private ListView<String> lstAltaCapacidad;
 
-    /**
-     * Initializes the controller class.
-     */
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-        // TODO
-    }    
-    
+    public void setLineas(ArrayList<String> lineas)
+    {
+        lstAltaCapacidad.getItems().addAll(lineas);
+    }
+
+    @FXML
+    private void cerrar()
+    {
+        ((Stage) lstAltaCapacidad.getScene().getWindow()).close();
+    }
 }

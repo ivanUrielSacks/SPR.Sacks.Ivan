@@ -80,6 +80,20 @@ public class Atraccion implements Serializable
                 + " | Fabricante: " + fabricante.getRazonSocial();
     }
     
-    
+    @Override
+    public boolean equals(Object o)
+    {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Atraccion otra = (Atraccion) o;
+        return idAtraccion == otra.idAtraccion;
+    }
+
+    @Override
+    public int hashCode()
+    {
+        return Integer.hashCode(idAtraccion);
+    }
+
     
 }

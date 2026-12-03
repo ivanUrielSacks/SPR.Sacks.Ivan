@@ -100,7 +100,48 @@ public class PrincipalController implements Initializable
     @FXML
     private void eliminarAtraccion()
     {
-        
+        Atraccion seleccionada = lstAtracciones.getSelectionModel().getSelectedItem();
+
+        if (seleccionada == null)
+        {
+            mostrarAlerta(AlertType.WARNING, "Sin selección",
+                    "Seleccioná una atracción de la lista");
+            return;
+        }
+
+        Alert confirmacion = new Alert(AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText(null);
+        confirmacion.setContentText("¿Eliminar la atracción \"" + seleccionada.getNombre() + "\"?");
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK)
+        {
+            return;
+        }
+
+        try
+        {
+            boolean eliminada = parque.eliminar(seleccionada);   
+            if (!eliminada)
+            {
+                mostrarAlerta(AlertType.WARNING, "No eliminada",
+                        "La atracción ya no estaba en el parque");
+                return;
+            }
+
+            lstAtracciones.getItems().removeIf(
+                    a -> a.getIdAtraccion() == seleccionada.getIdAtraccion());
+            lstAtracciones.getSelectionModel().clearSelection();
+
+            GestorArchivos.guardar(parque.getAtracciones());
+
+            mostrarAlerta(AlertType.INFORMATION, "Eliminada",
+                    "La atracción se eliminó correctamente");
+        }
+        catch (IOException e)
+        {
+            mostrarAlerta(AlertType.ERROR, "Error",
+                    "No se pudo guardar la eliminación: " + e.getMessage());
+        }
     }
     @FXML
     private void exportarAltaCapacidad()

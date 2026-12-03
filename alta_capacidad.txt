@@ -1,0 +1,1 @@
+1 | Ivan | | Capacidad: 55 | Mant.: $123123.0 | Anio: 18888 | Fabricante: Vekoma | Mecanica | 100000.0 km/h

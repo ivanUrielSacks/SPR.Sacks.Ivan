@@ -41,4 +41,10 @@ public class Parque
     }
     return total;
 }
+    
+    public boolean eliminar(Atraccion atraccion)
+    {
+        if (atraccion == null) return false;
+        return atracciones.remove(atraccion);
+    }
 }

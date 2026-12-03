@@ -13,7 +13,8 @@ public class Main extends Application
     @Override
     public void start(Stage stage) throws Exception
     {
-        Parent root = FXMLLoader.load(getClass().getResource("/Views/Prueba.fxml"));
+        Parent root = FXMLLoader.load(getClass().getResource("/Views/Principal.fxml"));
+        
         stage.setScene(new Scene(root));
         stage.show();
     }

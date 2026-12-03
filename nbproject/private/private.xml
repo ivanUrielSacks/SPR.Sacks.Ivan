@@ -4,8 +4,8 @@
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
             <file>file:/C:/Users/ivans/Documents/NetBeansProjects/SPR.Sacks.Ivan/src/spr/sacks/ivan/Main.java</file>
-            <file>file:/C:/Users/ivans/Documents/NetBeansProjects/SPR.Sacks.Ivan/src/Views/Prueba.fxml</file>
-            <file>file:/C:/Users/ivans/Documents/NetBeansProjects/SPR.Sacks.Ivan/src/Controllers/PruebaController.java</file>
+            <file>file:/C:/Users/ivans/Documents/NetBeansProjects/SPR.Sacks.Ivan/src/Controllers/PrincipalController.java</file>
+            <file>file:/C:/Users/ivans/Documents/NetBeansProjects/SPR.Sacks.Ivan/src/Views/Principal.fxml</file>
         </group>
     </open-files>
 </project-private>

@@ -1,0 +1,44 @@
+[
+    {
+        "id": 1,
+        "razonSocial": "Intamin",
+        "pais": "Liechtenstein",
+        "anioFundacion": 1967,
+        "email": "contacto@intamin.example"
+    },
+    {
+        "id": 2,
+        "razonSocial": "Vekoma",
+        "pais": "Paises Bajos",
+        "anioFundacion": 1926,
+        "email": "contacto@vekoma.example"
+    },
+    {
+        "id": 3,
+        "razonSocial": "Zamperla",
+        "pais": "Italia",
+        "anioFundacion": 1966,
+        "email": "contacto@zamperla.example"
+    },
+    {
+        "id": 4,
+        "razonSocial": "Bolliger & Mabillard",
+        "pais": "Suiza",
+        "anioFundacion": 1988,
+        "email": "contacto@bm.example"
+    },
+    {
+        "id": 5,
+        "razonSocial": "WhiteWater",
+        "pais": "Canada",
+        "anioFundacion": 1980,
+        "email": "contacto@whitewater.example"
+    },
+    {
+        "id": 6,
+        "razonSocial": "ProSlide",
+        "pais": "Canada",
+        "anioFundacion": 1986,
+        "email": "contacto@proslide.example"
+    }
+]

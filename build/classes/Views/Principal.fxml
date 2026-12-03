@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane id="AnchorPane" prefHeight="500.0" prefWidth="700.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controllers.PrincipalController">
+   <children>
+      <ListView fx:id="lstAtracciones" layoutX="15.0" layoutY="306.0" prefHeight="172.0" prefWidth="456.0" />
+      <Button fx:id="btnModificar" layoutX="550.0" layoutY="311.0" mnemonicParsing="false" onAction="#modificarAtraccion" text="Modificar" />
+      <Button fx:id="btnAgregar" layoutX="479.0" layoutY="311.0" mnemonicParsing="false" onAction="#agregarAtraccion" text="Agregar" />
+      <Button fx:id="btnEliminar" layoutX="627.0" layoutY="311.0" mnemonicParsing="false" onAction="#eliminarAtraccion" text="Eliminar" />
+      <Button fx:id="btnExportar" layoutX="513.0" layoutY="359.0" mnemonicParsing="false" onAction="#exportarAltaCapacidad" text="Exportar alta capacidad" />
+      <Button fx:id="btnVerAltaCapacidad" layoutX="487.0" layoutY="447.0" mnemonicParsing="false" onAction="#verAltaCapacidad" text="Ver atracciones de alta capacidad" />
+      <Button fx:id="btnVerCostoTotal" layoutX="490.0" layoutY="401.0" mnemonicParsing="false" onAction="#verCostoTotal" text="Ver costo total de mantenimiento" />
+      <ComboBox fx:id="cmbTipo" layoutX="372.0" layoutY="250.0" onAction="#tipoSeleccionado" prefWidth="150.0" />
+      <ComboBox fx:id="cmbFabricante" layoutX="542.0" layoutY="250.0" prefWidth="150.0" />
+      <Label layoutX="435.0" layoutY="213.0" text="Tipo" />
+      <Label layoutX="590.0" layoutY="213.0" text="Fabricante" />
+      <TextField fx:id="txtNombre" layoutX="109.0" layoutY="137.0" />
+      <TextField fx:id="txtId" layoutX="109.0" layoutY="60.0" />
+      <TextField fx:id="txtCosto" layoutX="298.0" layoutY="60.0" />
+      <TextField fx:id="txtCapacidad" layoutX="109.0" layoutY="218.0" />
+      <TextField fx:id="txtVelocidad" layoutX="487.0" layoutY="60.0" />
+      <TextField fx:id="txtProfundidad" layoutX="487.0" layoutY="137.0" />
+      <TextField fx:id="txtAnio" layoutX="298.0" layoutY="137.0" />
+      <Label layoutX="178.0" layoutY="30.0" text="Id" />
+      <Label layoutX="167.0" layoutY="105.0" text="Nombre" />
+      <Label layoutX="139.0" layoutY="190.0" text="Capacidad maxima" />
+      <Label layoutX="306.0" layoutY="39.0" text="Costo de mantenimiento" />
+      <Label layoutX="324.0" layoutY="114.0" text="Ano de instalacion" />
+      <Label fx:id="lblVelocidad" layoutX="513.0" layoutY="39.0" text="Velocidad Maxima" />
+      <Label fx:id="lblProfundidad" layoutX="507.0" layoutY="106.0" text="Profundidad maxima" />
+   </children>
+</AnchorPane>

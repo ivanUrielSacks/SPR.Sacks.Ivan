@@ -1,0 +1,247 @@
+
+package Controllers;
+
+import Exceptions.AtraccionDuplicadaException;
+import Exceptions.DatoInvalidoException;
+import Models.Atraccion;
+import Models.AtraccionAcuatica;
+import Models.AtraccionMecanica;
+import Models.Fabricante;
+import Models.Parque;
+import Persistence.CargadorArchivos;
+import Persistence.GestorArchivos;
+import com.google.gson.JsonSyntaxException;
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
+
+
+public class PrincipalController implements Initializable 
+{
+    @FXML 
+    private TextField txtId;
+    
+    @FXML 
+    private TextField txtNombre;
+    @FXML 
+    private TextField txtCapacidad;
+    @FXML 
+    private TextField txtCosto;
+    @FXML 
+    private TextField txtAnio;
+    @FXML 
+    private ComboBox<Fabricante> cmbFabricante;
+    @FXML 
+    private ComboBox<String> cmbTipo;
+    @FXML 
+    private Label lblVelocidad;
+    @FXML 
+    private TextField txtVelocidad;
+    @FXML 
+    private Label lblProfundidad;
+    @FXML 
+    private TextField txtProfundidad;
+    @FXML 
+    private ListView<Atraccion> lstAtracciones;
+    
+    private Parque parque = new Parque();
+    
+    @FXML
+    private void modificarAtraccion()
+    {
+        
+    }
+    @FXML
+    private void eliminarAtraccion()
+    {
+        
+    }
+    @FXML
+    private void exportarAltaCapacidad()
+    {
+        
+    }
+    @FXML
+    private void verAltaCapacidad()
+    {
+        
+    }
+    @FXML
+    private void verCostoTotal()
+    {
+        
+    }
+        
+
+
+    @Override
+    public void initialize(URL url, ResourceBundle rb) 
+    {
+        cmbTipo.getItems().add("Mecanica");
+        cmbTipo.getItems().add("Acuatica");
+        mostrarCamposDelTipo(null);
+        
+        try
+        {
+            cmbFabricante.getItems().addAll(CargadorArchivos.cargarFabricantes("fabricantes.json"));
+        }
+        catch(IOException | JsonSyntaxException e)
+        {
+            mostrarAlerta(AlertType.ERROR, "Error", "No se pudo leer fabricantes.json " + e.getMessage());
+        }
+        
+        try
+        {
+            parque.setAtracciones(GestorArchivos.cargar());
+            lstAtracciones.getItems().addAll(parque.getAtracciones());
+        }
+        catch(IOException | ClassNotFoundException e)
+        {
+            mostrarAlerta(AlertType.ERROR, "Error", "No se pudieron cargar las atracciones: "
+                    + e.getMessage());
+        }
+    }    
+    
+    @FXML
+    private void tipoSeleccionado()
+    {
+        mostrarCamposDelTipo(cmbTipo.getValue());
+    }
+    
+    private void mostrarCamposDelTipo(String tipo)
+    {
+        boolean mecanica = "Mecanica".equals(tipo);
+        boolean acuatica = "Acuatica".equals(tipo);
+        
+        lblVelocidad.setVisible(mecanica);
+        txtVelocidad.setVisible(mecanica);
+        lblProfundidad.setVisible(acuatica);
+        txtProfundidad.setVisible(acuatica);
+    }
+    
+    @FXML
+    private void agregarAtraccion()
+    {
+        try
+        {
+            String nombre = txtNombre.getText().trim();
+            Fabricante fabricante = cmbFabricante.getValue();
+            String tipo = cmbTipo.getValue();
+            
+            if(nombre.isEmpty())
+            {
+                throw new DatoInvalidoException("El nombre no puede estar vacio.");
+            }
+            if(fabricante == null)
+            {
+                throw new DatoInvalidoException("Elegi un fabricante de la lista");
+            }
+            if(tipo == null)
+            {
+                throw new DatoInvalidoException("Elegi el tipo: acuatica o mecanica");
+            }
+            
+            int id = leerEntero(txtId.getText(), "id");
+            int capacidad = leerEntero(txtCapacidad.getText(), "capacidad");
+            int anio = leerEntero(txtAnio.getText(), "ano de instalacion");
+            double costo = leerDecimal(txtCosto.getText(), "costo de mantenimiento");
+            
+            if(capacidad <= 0)
+            {
+                throw new DatoInvalidoException("La capacidad debe ser mayor a 0");
+            }
+            if(capacidad < 0)
+            {
+                throw new DatoInvalidoException("El costo de mantenimiento no puede ser negativo");
+            }
+            
+            Atraccion atraccion;
+            
+            if(tipo.equals("Mecanica"))
+            {
+                double velocidad = leerDecimal(txtVelocidad.getText(), "velocidad maxima");
+                atraccion = new AtraccionMecanica(id, nombre, capacidad, costo, anio, fabricante, velocidad);
+            }
+            else
+            {
+                double profundidad = leerDecimal(txtProfundidad.getText(), "profundidad maxima");
+                atraccion = new AtraccionAcuatica(id, nombre, capacidad, costo, anio, fabricante, profundidad);
+        }
+            
+            parque.agregar(atraccion);
+            lstAtracciones.getItems().add(atraccion);
+            GestorArchivos.guardar(parque.getAtracciones());
+            limpiarCampos();
+        }
+        catch(DatoInvalidoException e)
+        {
+            mostrarAlerta(AlertType.WARNING, "Dato invalido", e.getMessage());
+        }
+        catch(AtraccionDuplicadaException e)
+        {
+            mostrarAlerta(AlertType.ERROR, "Atraccion duplicada", e.getMessage());
+        }
+        catch(IOException e)
+        {
+            mostrarAlerta(AlertType.ERROR, "Error", "No se pudo guardar: " + e.getMessage());
+        }
+    
+    }
+    
+    private int leerEntero(String texto, String campo)throws DatoInvalidoException
+    {
+        try
+        {
+            return Integer.parseInt(texto.trim());
+        }
+        catch(NumberFormatException e)
+        {
+            throw new DatoInvalidoException("El campo " + campo + " debe ser un numero entero");
+        }
+
+    }
+    private double leerDecimal(String texto, String campo)throws DatoInvalidoException
+    {
+        try
+        {
+            return Double.parseDouble(texto.trim());
+        }
+        catch(NumberFormatException e)
+        {
+            throw new DatoInvalidoException("El campo " + campo + " debe ser un numero decimal Ej: 3.5");
+        }
+
+    }
+    
+    private void limpiarCampos()
+    {
+        txtId.clear();
+        txtNombre.clear();
+        txtCapacidad.clear();
+        txtCosto.clear();
+        txtAnio.clear();
+        txtVelocidad.clear();
+        txtProfundidad.clear();
+        cmbFabricante.setValue(null);
+        cmbTipo.setValue(null);
+        mostrarCamposDelTipo(null);
+    }
+    
+    private void mostrarAlerta(AlertType tipo, String titulo, String mensaje)
+    {
+        Alert alerta = new Alert(tipo);
+        alerta.setTitle(titulo);
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        alerta.showAndWait();
+        
+    }
+}
